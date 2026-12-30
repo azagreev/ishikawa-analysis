@@ -1,0 +1,12 @@
+/build/
+/local/
+.env
+.env.*
+*.zip
+*.log
+*.jsonl
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
