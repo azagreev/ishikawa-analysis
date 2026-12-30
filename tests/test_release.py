@@ -45,6 +45,20 @@ class ReleaseTest(unittest.TestCase):
                 ["git", "--no-replace-objects", "rev-parse", "HEAD"], cwd=ROOT
             )
 
+    def test_committed_package(self):
+        commit = release.git("rev-parse", "--verify", "HEAD^{commit}").decode().strip()
+        meta = json.loads(release.git("show", f"{commit}:release/metadata.json"))
+        data = release.package(commit, meta["version"])
+        expected = ["ishikawa-analysis/" + name for name in (
+            "SKILL.md", "references/example.md", "references/model.md"
+        )]
+        with zipfile.ZipFile(io.BytesIO(data)) as archive:
+            self.assertCountEqual(archive.namelist(), expected)
+            self.assertIsNone(archive.testzip())
+            for name in expected:
+                original = release.git("show", f"{commit}:skills/{name}")
+                self.assertTrue(archive.read(name) == original, name)
+
     def test_redirected_build_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp).resolve()

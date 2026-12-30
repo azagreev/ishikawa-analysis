@@ -71,7 +71,8 @@ python -B tools/release.py
 ## Как проверить и улучшить
 
 - [12 открытых сценариев](tests/README.md) и [архив из 24 заданий с протоколом оценки](tests/history/ABOUT.md). Открытые ключи предназначены проверяющему.
-- [Правила участия](CONTRIBUTING.md), [конфиденциальность](SECURITY.md) и [подготовка версии](docs/RELEASING.md).
+- [Достоверность исследований](docs/RESEARCH_INTEGRITY.md), [правила участия](CONTRIBUTING.md) и [конфиденциальность](SECURITY.md).
+- [Подготовка версии](docs/RELEASING.md) и [проверки перед следующим выпуском](docs/RELEASE_CHECKS.md).
 - [История версий](CHANGELOG.md), [решения и альтернативы](docs/DECISIONS.md), [план развития](docs/ROADMAP.md).
 
 ## Источники и лицензия
